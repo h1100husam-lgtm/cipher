@@ -4,24 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>متجر إدريس للسيارات | أفخم السيارات العالمية</title>
-    <!-- Google Fonts: Cairo & Tajawal -->
+    <!-- Google Fonts: Alexandria & Almarai -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800;900&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Header Section -->
     <header class="main-header">
-        <div class="header-badge">المتجر الفاخر</div>
+        <div class="header-badge">🏛️ المتجر الفاخر الحصري</div>
         <h1>✨ متجر إدريس لأحدث أنواع السيارات ✨</h1>
-        <p class="subtitle">وجهتك الأولى لاقتناء أفخم السيارات العالمية بأعلى المواصفات</p>
+        <p class="subtitle">وجهتك الأولى لاقتناء أفخم السيارات العالمية بأعلى المواصفات والضمان</p>
     </header>
 
+    <!-- Filter & Search Bar Feature -->
+    <section class="filter-section">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="ابحث عن نوع أو ماركة السيارة..." onkeyup="filterCars()">
+        </div>
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterCategory('all', this)">🏁 الكل</button>
+            <button class="filter-btn" onclick="filterCategory('فاخرة', this)">✨ فاخرة</button>
+            <button class="filter-btn" onclick="filterCategory('دفع رباعي', this)">🏔️ دفع رباعي</button>
+            <button class="filter-btn" onclick="filterCategory('رياضية', this)">⚡ رياضية</button>
+            <button class="filter-btn" onclick="filterCategory('خارقة', this)">🔥 خارقة</button>
+            <button class="filter-btn" onclick="filterCategory('عضلات', this)">💪 عضلات</button>
+        </div>
+    </section>
+
     <!-- Main Container / Cards Grid -->
-    <main class="container">
-        <div class="card">
+    <main class="container" id="carsGrid">
+        <div class="card" data-category="فاخرة">
             <div class="card-img-wrapper">
                 <img src="mercedes.jpg" alt="مرسيدس بنز">
                 <span class="badge">فاخرة</span>
@@ -33,7 +49,7 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="دفع رباعي">
             <div class="card-img-wrapper">
                 <img src="gclass.jpg" alt="مرسيدس جي كلاس">
                 <span class="badge badge-offroad">دفع رباعي</span>
@@ -45,7 +61,7 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="رياضية">
             <div class="card-img-wrapper">
                 <img src="bmw.jpg" alt="بي إم دبليو الفئة السابعة">
                 <span class="badge">رياضية</span>
@@ -57,7 +73,7 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="خارقة">
             <div class="card-img-wrapper">
                 <img src="Ferrari.jpg" alt="فيراري">
                 <span class="badge badge-super">خارقة</span>
@@ -69,19 +85,19 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="عضلات">
             <div class="card-img-wrapper">
-                <img src="Ford Mustang.jpg" alt="فورد موستانج">
+                <img src="Ford Mustang.jpg" alt="فورد ماستن">
                 <span class="badge">عضلات</span>
             </div>
             <div class="card-content">
-                <h3>فورد موستانج</h3>
+                <h3>فورد ماستن</h3>
                 <p class="price">45,000 $</p>
                 <a href="details.html#mustang" class="btn">عرض التفاصيل <span>←</span></a>
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="فاخرة">
             <div class="card-img-wrapper">
                 <img src="Audi.jpg" alt="أودي الفئة السابعة">
                 <span class="badge">تكنولوجيا</span>
@@ -94,9 +110,44 @@
         </div>
     </main>
 
+    <!-- Floating Quick Contact Button -->
+    <a href="https://wa.me/?text=مرحباً،%20أود%20الاستفسار%20عن%20السيارات%20المتاحة%20في%20متجر%20إدريس" target="_blank" class="floating-whatsapp" title="تواصل معنا مباشر عبر واتساب">
+        <span class="wa-icon">💬</span>
+        <span class="wa-text">استفسار سريع</span>
+    </a>
+
     <footer class="main-footer">
         <p>© 2026 متجر إدريس للسيارات - جميع الحقوق محفوظة</p>
     </footer>
 
+    <!-- Interactive Filtering Script -->
+    <script>
+        function filterCars() {
+            const input = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if (title.includes(input)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterCategory(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
