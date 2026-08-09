@@ -2,57 +2,101 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>معرض السيارات</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إدريس للسيارات | أفخم السيارات العالمية</title>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1 style="text-align: center; margin-top: 30px; color: #333;"> متجر إدريس لأحدث انواع السيارات</h1>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-badge">المتجر الفاخر</div>
+        <h1>✨ متجر إدريس لأحدث أنواع السيارات ✨</h1>
+        <p class="subtitle">وجهتك الأولى لاقتناء أفخم السيارات العالمية بأعلى المواصفات</p>
+    </header>
 
-    <div class="container">
+    <!-- Main Container / Cards Grid -->
+    <main class="container">
         <div class="card">
-            <img src="mercedes.jpg" alt="مرسيدس">
-            <h3>مرسيدس بنز</h3>
-            <p class="price">85,000 $</p>
-            <a href="details.html#mercedes" class="btn">عرض المزيد</a> 
+            <div class="card-img-wrapper">
+                <img src="mercedes.jpg" alt="مرسيدس بنز">
+                <span class="badge">فاخرة</span>
+            </div>
+            <div class="card-content">
+                <h3>مرسيدس بنز</h3>
+                <p class="price">85,000 $</p>
+                <a href="details.html#mercedes" class="btn">عرض التفاصيل <span>←</span></a> 
+            </div>
         </div>
 
         <div class="card">
-            <img src="gclass.jpg" alt="جي كلاس">
-            <h3>مرسيدس جي كلاس</h3>
-            <p class="price">130,000 $</p>
-            <a href="details.html#gclass" class="btn">عرض المزيد</a>
+            <div class="card-img-wrapper">
+                <img src="gclass.jpg" alt="مرسيدس جي كلاس">
+                <span class="badge badge-offroad">دفع رباعي</span>
+            </div>
+            <div class="card-content">
+                <h3>مرسيدس جي كلاس</h3>
+                <p class="price">130,000 $</p>
+                <a href="details.html#gclass" class="btn">عرض التفاصيل <span>←</span></a>
+            </div>
         </div>
 
         <div class="card">
-            <img src="bmw.jpg" alt="بي إم دبليو">
-            <h3>بي إم دبليو الفئة السابعة</h3>
-            <p class="price">95,000 $</p>
-            <a href="details.html#bmw" class="btn">عرض المزيد</a>
+            <div class="card-img-wrapper">
+                <img src="bmw.jpg" alt="بي إم دبليو الفئة السابعة">
+                <span class="badge">رياضية</span>
+            </div>
+            <div class="card-content">
+                <h3>بي إم دبليو الفئة السابعة</h3>
+                <p class="price">95,000 $</p>
+                <a href="details.html#bmw" class="btn">عرض التفاصيل <span>←</span></a>
+            </div>
         </div>
 
         <div class="card">
-            <img src="Ferrari.jpg" alt="فيراري">
-            <h3>فيراري</h3>
-            <p class="price">250,000 $</p>
-            <a href="details.html#ferrari" class="btn">عرض المزيد</a>
+            <div class="card-img-wrapper">
+                <img src="Ferrari.jpg" alt="فيراري">
+                <span class="badge badge-super">خارقة</span>
+            </div>
+            <div class="card-content">
+                <h3>فيراري</h3>
+                <p class="price">250,000 $</p>
+                <a href="details.html#ferrari" class="btn">عرض التفاصيل <span>←</span></a>
+            </div>
         </div>
 
         <div class="card">
-            <img src="Ford Mustang.jpg" alt="فورد ماستن">
-            <h3>فورد ماستن</h3>
-            <p class="price">45,000 $</p>
-            <a href="details.html#mustang" class="btn">عرض المزيد</a>
+            <div class="card-img-wrapper">
+                <img src="Ford Mustang.jpg" alt="فورد موستانج">
+                <span class="badge">عضلات</span>
+            </div>
+            <div class="card-content">
+                <h3>فورد موستانج</h3>
+                <p class="price">45,000 $</p>
+                <a href="details.html#mustang" class="btn">عرض التفاصيل <span>←</span></a>
+            </div>
         </div>
 
-        
         <div class="card">
-            <img src="Audi.jpg" alt="أودي">
-            <h3>أودي الفئة السابعة</h3>
-            <p class="price">95,000 $</p>
-            <a href="details.html#audi" class="btn">عرض المزيد</a>
+            <div class="card-img-wrapper">
+                <img src="Audi.jpg" alt="أودي الفئة السابعة">
+                <span class="badge">تكنولوجيا</span>
+            </div>
+            <div class="card-content">
+                <h3>أودي الفئة السابعة</h3>
+                <p class="price">95,000 $</p>
+                <a href="details.html#audi" class="btn">عرض التفاصيل <span>←</span></a>
+            </div>
         </div>
-    </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 متجر إدريس للسيارات - جميع الحقوق محفوظة</p>
+    </footer>
 
 </body>
 </html>

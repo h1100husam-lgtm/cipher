@@ -2,71 +2,153 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>تفاصيل السيارات</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل السيارة | متجر إدريس للسيارات</title>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="details-page">
 
-    <div id="mercedes" class="car-section">
-        <div class="details-container">
-            <img src="mercedes.jpg" alt="مرسيدس">
-            <h2>مرسيدس بنز</h2>
-            <p>سيارة مرسيدس بنز الفاخرة، تتميز بالفخامة والأداء العالي والتكنولوجيا المتقدمة في القيادة.</p>
-            <h3 class="price">السعر: 85,000 $</h3>
-            <a href="index.html" class="back-btn">العودة للصفحة الرئيسية</a>
-        </div>
-    </div>
+    <!-- Header Section -->
+    <header class="main-header header-compact">
+        <h1>🚗 تفاصيل مواصفات السيارة</h1>
+        <p class="subtitle">متجر إدريس لاقتناء السيارات الفاخرة</p>
+    </header>
 
-    <div id="gclass" class="car-section">
-        <div class="details-container">
-            <img src="gclass.jpg" alt="جي كلاس">
-            <h2>مرسيدس جي كلاس</h2>
-            <p>سيارة الدفع الرباعي الأقوى والأكثر شهرة، مصممة للطرق الوعرة وتتحمل أقصى الظروف.</p>
-            <h3 class="price">السعر: 130,000 $</h3>
-            <a href="index.html" class="back-btn">العودة للصفحة الرئيسية</a>
-        </div>
-    </div>
+    <main class="details-wrapper">
 
-    <div id="bmw" class="car-section">
-        <div class="details-container">
-            <img src="bmw.jpg" alt="بي إم دبليو">
-            <h2>بي إم دبليو الفئة السابعة</h2>
-            <p>السيارة الرياضية الفاخرة، تجمع بين التكنولوجيا المتقدمة والراحة وتصميم داخلي مبهر.</p>
-            <h3 class="price">السعر: 95,000 $</h3>
-            <a href="index.html" class="back-btn">العودة للصفحة الرئيسية</a>
-        </div>
-    </div>
-
-    <div id="ferrari" class="car-section">
-        <div class="details-container">
-            <img src="Ferrari.jpg" alt="فيراري">
-            <h2>فيراري</h2>
-            <p>السيارة الرياضية الفاخرة، تجمع بين التكنولوجيا المتقدمة والراحة وتصميم داخلي مبهر.</p>
-            <h3 class="price">السعر: 250,000 $</h3>
-            <a href="index.html" class="back-btn">العودة للصفحة الرئيسية</a>
+        <!-- Default message when no car is selected -->
+        <div id="default" class="car-section default-section">
+            <div class="details-container">
+                <div class="info-icon">🏎️</div>
+                <h2>اختر سيارة لاستعراض التفاصيل</h2>
+                <p>يرجى العودة للصفحة الرئيسية واختيار إحدى السيارات المتاحة لعرض مواصفاتها الكاملة وسعرها.</p>
+                <a href="index.html" class="back-btn">← العودة للرئيسية</a>
+            </div>
         </div>
 
-    <div id="mustang" class="car-section">
-        <div class="details-container">
-            <img src="Ford Mustang.jpg" alt="فورد ماستن">
-            <h2>فورد ماستن</h2>
-            <p>السيارة الرياضية الفاخرة، تجمع بين التكنولوجيا المتقدمة والراحة وتصميم داخلي مبهر.</p>
-            <h3 class="price">السعر: 45,000 $</h3>
-            <a href="index.html" class="back-btn">العودة للصفحة الرئيسية</a>
+        <!-- Mercedes Benz -->
+        <div id="mercedes" class="car-section">
+            <div class="details-container">
+                <div class="details-image-box">
+                    <img src="mercedes.jpg" alt="مرسيدس بنز">
+                    <span class="badge">فخامة فاخرة</span>
+                </div>
+                <h2>مرسيدس بنز S-Class</h2>
+                <p class="desc">سيارة مرسيدس بنز الفاخرة، تجمع بين الفخامة المطلقة والأداء العالي مع أحدث تقنيات القيادة الذكية ونظام الترفيه المتطور والمقصورة ذات الراحة الاستثنائية.</p>
+                <div class="specs-grid">
+                    <div class="spec-item">⚡ <strong>المحرك:</strong> V6 Twin-Turbo</div>
+                    <div class="spec-item">🐎 <strong>القوة:</strong> 429 حصان</div>
+                    <div class="spec-item">🛡️ <strong>الأمان:</strong> قيادة ذاتية متقدمة</div>
+                </div>
+                <h3 class="price">السعر: 85,000 $</h3>
+                <a href="index.html" class="back-btn">العودة للصفحة الرئيسية ←</a>
+            </div>
         </div>
-    </div>
 
-    <div id="audi" class="car-section">
-        <div class="details-container">
-            <img src="Audi.jpg" alt="أودي">
-            <h2>أودي الفئة السابعة</h2>
-            <p>السيارة الرياضية الفاخرة، تجمع بين التكنولوجيا المتقدمة والراحة وتصميم داخلي مبهر.</p>
-            <h3 class="price">السعر: 95,000 $</h3>
-            <a href="index.html" class="back-btn">العودة للصفحة الرئيسية</a>
+        <!-- G-Class -->
+        <div id="gclass" class="car-section">
+            <div class="details-container">
+                <div class="details-image-box">
+                    <img src="gclass.jpg" alt="مرسيدس جي كلاس">
+                    <span class="badge badge-offroad">دفع رباعي 4x4</span>
+                </div>
+                <h2>مرسيدس جي كلاس G63</h2>
+                <p class="desc">أيقونة سيارات الدفع الرباعي الرياضية، مصممة لاجتياز أعتى الطرق الوعرة مع المحافظة على أعلى درجات الفخامة الألمانية والأداء الأسطوري الخارق.</p>
+                <div class="specs-grid">
+                    <div class="spec-item">⚡ <strong>المحرك:</strong> 4.0L V8 Bi-Turbo</div>
+                    <div class="spec-item">🐎 <strong>القوة:</strong> 577 حصان</div>
+                    <div class="spec-item">🏔️ <strong>الأداء:</strong> نظام كواترو للطرق الوعرة</div>
+                </div>
+                <h3 class="price">السعر: 130,000 $</h3>
+                <a href="index.html" class="back-btn">العودة للصفحة الرئيسية ←</a>
+            </div>
         </div>
 
-        
-    </div>
+        <!-- BMW 7 Series -->
+        <div id="bmw" class="car-section">
+            <div class="details-container">
+                <div class="details-image-box">
+                    <img src="bmw.jpg" alt="بي إم دبليو الفئة السابعة">
+                    <span class="badge">رياضية فاخرة</span>
+                </div>
+                <h2>بي إم دبليو الفئة السابعة</h2>
+                <p class="desc">السيارة الرائدة من الصانع البافاري، تدمج التصميم المستقبلي مع قمة التكنولوجيا الرقمية والشاشات المبتكرة لتجربة قيادة ديناميكية ساحرة.</p>
+                <div class="specs-grid">
+                    <div class="spec-item">⚡ <strong>المحرك:</strong> TwinPower Turbo</div>
+                    <div class="spec-item">🐎 <strong>القوة:</strong> 536 حصان</div>
+                    <div class="spec-item">🖥️ <strong>الترفيه:</strong> شاشة مسرحية 31 بوصة</div>
+                </div>
+                <h3 class="price">السعر: 95,000 $</h3>
+                <a href="index.html" class="back-btn">العودة للصفحة الرئيسية ←</a>
+            </div>
+        </div>
+
+        <!-- Ferrari -->
+        <div id="ferrari" class="car-section">
+            <div class="details-container">
+                <div class="details-image-box">
+                    <img src="Ferrari.jpg" alt="فيراري">
+                    <span class="badge badge-super">سيارة خارقة</span>
+                </div>
+                <h2>فيراري إف 8 تريبوتو</h2>
+                <p class="desc">السيارة الرياضية الإيطالية الخارقة، تصميم انسيابي ساحر مع تسارع خاطف للأنفاس وصوت محرك هادر يجسد شغف سباقات السرعة والإثارة.</p>
+                <div class="specs-grid">
+                    <div class="spec-item">⚡ <strong>المحرك:</strong> V8 Mid-Engine</div>
+                    <div class="spec-item">🐎 <strong>القوة:</strong> 710 حصان</div>
+                    <div class="spec-item">🚀 <strong>التسارع:</strong> 0-100 كم/س في 2.9 ثانية</div>
+                </div>
+                <h3 class="price">السعر: 250,000 $</h3>
+                <a href="index.html" class="back-btn">العودة للصفحة الرئيسية ←</a>
+            </div>
+        </div>
+
+        <!-- Ford Mustang -->
+        <div id="mustang" class="car-section">
+            <div class="details-container">
+                <div class="details-image-box">
+                    <img src="Ford Mustang.jpg" alt="فورد ماستن">
+                    <span class="badge">عضلات أمريكية</span>
+                </div>
+                <h2>فورد موستانج جي تي</h2>
+                <p class="desc">أسطورة السيارات العضلية الأمريكية، تمنحك قوة أداء هائلة وصوت محرك V8 المميز مع تصميم عصري هجومي يفرّض حضوراً قوياً على الطريق.</p>
+                <div class="specs-grid">
+                    <div class="spec-item">⚡ <strong>المحرك:</strong> 5.0L Coyote V8</div>
+                    <div class="spec-item">🐎 <strong>القوة:</strong> 480 حصان</div>
+                    <div class="spec-item">🔥 <strong>النقل:</strong> 10 سرعات أوتوماتيك</div>
+                </div>
+                <h3 class="price">السعر: 45,000 $</h3>
+                <a href="index.html" class="back-btn">العودة للصفحة الرئيسية ←</a>
+            </div>
+        </div>
+
+        <!-- Audi -->
+        <div id="audi" class="car-section">
+            <div class="details-container">
+                <div class="details-image-box">
+                    <img src="Audi.jpg" alt="أودي الفئة السابعة">
+                    <span class="badge">تكنولوجيا المستقبل</span>
+                </div>
+                <h2>أودي A8 كواترو</h2>
+                <p class="desc">التحفة الهندسية الألمانية المجهزة بأحدث نظم الإضاءة والليزر ونظام الدفع الرباعي المستمر (Quattro) لتوفير أقصى درجات الثبات والراحة.</p>
+                <div class="specs-grid">
+                    <div class="spec-item">⚡ <strong>المحرك:</strong> V6 Turbocharged</div>
+                    <div class="spec-item">🐎 <strong>القوة:</strong> 335 حصان</div>
+                    <div class="spec-item">🌧️ <strong>الدفع:</strong> Quattro AWD</div>
+                </div>
+                <h3 class="price">السعر: 95,000 $</h3>
+                <a href="index.html" class="back-btn">العودة للصفحة الرئيسية ←</a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 متجر إدريس للسيارات - جميع الحقوق محفوظة</p>
+    </footer>
 
 </body>
 </html>
