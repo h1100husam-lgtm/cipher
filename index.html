@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>متجر إدريس للسيارات | أفخم السيارات العالمية</title>
-    <!-- Google Fonts: Cairo & Tajawal -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -19,11 +18,52 @@
         <p class="subtitle">وجهتك الأولى لاقتناء أفخم السيارات العالمية بأعلى المواصفات</p>
     </header>
 
+    <!-- ✨ NEW: Animated Stats Section -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <span class="stat-icon">🚗</span>
+            <span class="stat-number" data-target="150">0</span>
+            <span class="stat-label">سيارة متاحة</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🤝</span>
+            <span class="stat-number" data-target="2400">0</span>
+            <span class="stat-label">عميل سعيد</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🏆</span>
+            <span class="stat-number" data-target="12">0</span>
+            <span class="stat-label">سنة خبرة</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🌍</span>
+            <span class="stat-number" data-target="8">0</span>
+            <span class="stat-label">ماركة عالمية</span>
+        </div>
+    </section>
+
+    <!-- ✨ NEW: Search & Filter Bar -->
+    <section class="filter-section">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="ابحث عن سيارتك المفضلة..." oninput="filterCars()">
+        </div>
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterCategory('all', this)">🏁 الكل</button>
+            <button class="filter-btn" onclick="filterCategory('فاخرة', this)">✨ فاخرة</button>
+            <button class="filter-btn" onclick="filterCategory('دفع رباعي', this)">🏔️ دفع رباعي</button>
+            <button class="filter-btn" onclick="filterCategory('رياضية', this)">⚡ رياضية</button>
+            <button class="filter-btn" onclick="filterCategory('خارقة', this)">🔥 خارقة</button>
+            <button class="filter-btn" onclick="filterCategory('عضلات', this)">💪 عضلات</button>
+        </div>
+        <p class="no-results" id="noResults" style="display:none;">لم يتم العثور على سيارات تطابق بحثك 😕</p>
+    </section>
+
     <!-- Main Container / Cards Grid -->
-    <main class="container">
-        <div class="card">
+    <main class="container" id="carsGrid">
+        <div class="card" data-category="فاخرة" data-price="85000">
             <div class="card-img-wrapper">
-                <img src="mercedes.jpg" alt="مرسيدس بنز">
+                <img src="mercedes.jpg" alt="مرسيدس بنز" loading="lazy">
                 <span class="badge">فاخرة</span>
             </div>
             <div class="card-content">
@@ -33,9 +73,9 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="دفع رباعي" data-price="130000">
             <div class="card-img-wrapper">
-                <img src="gclass.jpg" alt="مرسيدس جي كلاس">
+                <img src="gclass.jpg" alt="مرسيدس جي كلاس" loading="lazy">
                 <span class="badge badge-offroad">دفع رباعي</span>
             </div>
             <div class="card-content">
@@ -45,9 +85,9 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="رياضية" data-price="95000">
             <div class="card-img-wrapper">
-                <img src="bmw.jpg" alt="بي إم دبليو الفئة السابعة">
+                <img src="bmw.jpg" alt="بي إم دبليو الفئة السابعة" loading="lazy">
                 <span class="badge">رياضية</span>
             </div>
             <div class="card-content">
@@ -57,9 +97,9 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="خارقة" data-price="250000">
             <div class="card-img-wrapper">
-                <img src="Ferrari.jpg" alt="فيراري">
+                <img src="Ferrari.jpg" alt="فيراري" loading="lazy">
                 <span class="badge badge-super">خارقة</span>
             </div>
             <div class="card-content">
@@ -69,9 +109,9 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="عضلات" data-price="45000">
             <div class="card-img-wrapper">
-                <img src="Ford Mustang.jpg" alt="فورد موستانج">
+                <img src="Ford Mustang.jpg" alt="فورد موستانج" loading="lazy">
                 <span class="badge">عضلات</span>
             </div>
             <div class="card-content">
@@ -81,9 +121,9 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-category="فاخرة" data-price="95000">
             <div class="card-img-wrapper">
-                <img src="Audi.jpg" alt="أودي الفئة السابعة">
+                <img src="Audi.jpg" alt="أودي الفئة السابعة" loading="lazy">
                 <span class="badge">تكنولوجيا</span>
             </div>
             <div class="card-content">
@@ -94,9 +134,84 @@
         </div>
     </main>
 
+    <!-- ✨ NEW: Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" title="العودة لأعلى">⬆</button>
+
     <footer class="main-footer">
         <p>© 2026 متجر إدريس للسيارات - جميع الحقوق محفوظة</p>
     </footer>
+
+    <script>
+        /* ===== Animated Counter ===== */
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString('ar-EG');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString('ar-EG');
+                    }
+                }, 16);
+            });
+        }
+
+        // Trigger counters when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        /* ===== Search & Filter ===== */
+        function filterCars() {
+            const input = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.card');
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const match = title.includes(input);
+                card.style.display = match ? 'flex' : 'none';
+                if (match) visibleCount++;
+            });
+            document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function filterCategory(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('searchInput').value = '';
+            const cards = document.querySelectorAll('.card');
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                const show = category === 'all' || cat === category;
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visibleCount++;
+            });
+            document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        /* ===== Scroll to Top ===== */
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            scrollBtn.classList.toggle('visible', window.scrollY > 300);
+        });
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
 
 </body>
 </html>
